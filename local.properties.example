@@ -1,0 +1,11 @@
+# Copy this file to  local.properties  (same folder as pom.xml). It is git-ignored.
+# --- MySQL ---
+spring.datasource.username=root
+spring.datasource.password=Ujjawal21#
+
+# --- Google OAuth (Google Cloud Console -> APIs & Services -> Credentials) ---
+spring.security.oauth2.client.registration.google.client-id=YOUR_CLIENT_ID.apps.googleusercontent.com
+spring.security.oauth2.client.registration.google.client-secret=YOUR_CLIENT_SECRET
+
+# --- RBAC: comma separated Google emails that get the ADMIN role. Everyone else = normal USER ---
+app.security.admin-emails=your.admin.account@gmail.com

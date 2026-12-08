@@ -1,0 +1,41 @@
+digraph G {
+  rankdir=LR; nodesep=0.8; ranksep=1.4; bgcolor="white";
+  node [shape=plain fontname="Helvetica" fontsize=11];
+  edge [fontname="Helvetica" fontsize=10];
+
+  specialisation [label=<
+  <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+   <TR><TD COLSPAN="3" BGCOLOR="#cfe0ff"><B>specialisation</B></TD></TR>
+   <TR><TD>PK</TD><TD ALIGN="LEFT">specialisation_id</TD><TD ALIGN="LEFT">BIGINT AI</TD></TR>
+   <TR><TD>UK</TD><TD ALIGN="LEFT">code</TD><TD ALIGN="LEFT">VARCHAR(20) NN</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">name</TD><TD ALIGN="LEFT">VARCHAR(100) NN</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">description</TD><TD ALIGN="LEFT">VARCHAR(1000)</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">year</TD><TD ALIGN="LEFT">INT NN (1-5)</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">credits_required</TD><TD ALIGN="LEFT">INT NN (1-200)</TD></TR>
+  </TABLE>>];
+
+  sc [label=<
+  <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+   <TR><TD COLSPAN="3" BGCOLOR="#ffe9b8"><B>specialisation_course</B></TD></TR>
+   <TR><TD>PK</TD><TD ALIGN="LEFT">id</TD><TD ALIGN="LEFT">BIGINT AI</TD></TR>
+   <TR><TD>FK1, UK</TD><TD ALIGN="LEFT">specialisation_id</TD><TD ALIGN="LEFT">BIGINT NN</TD></TR>
+   <TR><TD>FK2, UK</TD><TD ALIGN="LEFT">course_id</TD><TD ALIGN="LEFT">BIGINT NN</TD></TR>
+  </TABLE>>];
+
+  courses [label=<
+  <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+   <TR><TD COLSPAN="3" BGCOLOR="#d7f2d2"><B>courses</B></TD></TR>
+   <TR><TD>PK</TD><TD ALIGN="LEFT">course_id</TD><TD ALIGN="LEFT">BIGINT AI</TD></TR>
+   <TR><TD>UK</TD><TD ALIGN="LEFT">course_code</TD><TD ALIGN="LEFT">VARCHAR(20) NN</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">name</TD><TD ALIGN="LEFT">VARCHAR(150) NN</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">description</TD><TD ALIGN="LEFT">VARCHAR(1000)</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">year</TD><TD ALIGN="LEFT">INT NN</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">term</TD><TD ALIGN="LEFT">VARCHAR(20) NN</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">faculty</TD><TD ALIGN="LEFT">VARCHAR(100) NN</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">credits</TD><TD ALIGN="LEFT">INT NN</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">capacity</TD><TD ALIGN="LEFT">INT NN</TD></TR>
+  </TABLE>>];
+
+  sc -> specialisation [label="FK1  ON DELETE RESTRICT" arrowhead=tee arrowtail=crow dir=both];
+  sc -> courses        [label="FK2  ON DELETE RESTRICT" arrowhead=tee arrowtail=crow dir=both];
+}

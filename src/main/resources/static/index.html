@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academic ERP - Course Specialisations</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- ============ LOGIN SCREEN ============ -->
+  <section id="login-view" class="login" hidden>
+    <div class="login-card">
+      <h1>Academic ERP</h1>
+      <p class="muted">Course Specialisation Management</p>
+      <p id="login-error" class="alert error" hidden>Sign-in failed. Please try again with a valid Google account.</p>
+      <a class="btn google" href="/oauth2/authorization/google">Sign in with Google</a>
+    </div>
+  </section>
+
+  <!-- ============ APPLICATION ============ -->
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <div class="brand">Academic ERP <span class="muted">/ Course Specialisations</span></div>
+      <div class="user">
+        <img id="user-pic" alt="" hidden>
+        <div class="user-text">
+          <div id="user-name"></div>
+          <div class="user-email" id="user-email"></div>
+        </div>
+        <span id="role-badge" class="badge"></span>
+        <button id="logout-btn" class="btn small">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <p id="readonly-note" class="alert info" hidden>
+        You are signed in as a normal user: you can browse specialisations and their courses, but only an admin can change them.
+      </p>
+
+      <!-- ---------- LIST VIEW ---------- -->
+      <section id="list-view">
+        <div class="toolbar">
+          <h2>Specialisations</h2>
+          <div class="toolbar-actions">
+            <input id="search" type="search" placeholder="Search by code or name..." autocomplete="off">
+            <button id="add-btn" class="btn primary admin-only" hidden>+ New specialisation</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th><th>Name</th><th>Year</th><th>Credits required</th><th>Courses</th><th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="spec-body"></tbody>
+          </table>
+        </div>
+        <p id="spec-empty" class="muted center" hidden>No specialisations found.</p>
+      </section>
+
+      <!-- ---------- DETAIL VIEW ---------- -->
+      <section id="detail-view" hidden>
+        <button id="back-btn" class="btn small">&larr; Back to all specialisations</button>
+        <div class="card" id="detail-card"></div>
+
+        <div class="toolbar">
+          <h3>Courses registered under this specialisation</h3>
+          <div class="toolbar-actions admin-only" id="add-course-box" hidden>
+            <select id="course-select"></select>
+            <button id="add-course-btn" class="btn primary">Add course</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Course code</th><th>Name</th><th>Faculty</th><th>Year</th><th>Term</th><th>Credits</th><th>Capacity</th>
+                <th class="actions-col admin-only" id="remove-col" hidden>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="course-body"></tbody>
+          </table>
+        </div>
+        <p id="course-empty" class="muted center" hidden>No courses are registered under this specialisation yet.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ CREATE / EDIT DIALOG ============ -->
+  <dialog id="spec-dialog">
+    <form id="spec-form" novalidate>
+      <h3 id="dialog-title">New specialisation</h3>
+
+      <label>Code *
+        <input name="code" maxlength="20" placeholder="e.g. TS">
+        <span class="field-error" data-for="code"></span>
+      </label>
+      <label>Name *
+        <input name="name" maxlength="100" placeholder="e.g. Theory &amp; Systems">
+        <span class="field-error" data-for="name"></span>
+      </label>
+      <label>Description
+        <textarea name="description" rows="3" maxlength="1000"></textarea>
+        <span class="field-error" data-for="description"></span>
+      </label>
+      <div class="row">
+        <label>Year (1-5) *
+          <input name="year" type="number" min="1" max="5">
+          <span class="field-error" data-for="year"></span>
+        </label>
+        <label>Credits required *
+          <input name="creditsRequired" type="number" min="1" max="200" value="20">
+          <span class="field-error" data-for="creditsRequired"></span>
+        </label>
+      </div>
+      <p class="alert error" id="form-error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="cancel-btn">Cancel</button>
+        <button type="submit" class="btn primary" id="save-btn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast-box"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>
